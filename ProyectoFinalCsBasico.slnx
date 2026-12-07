@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ProyectoFinalCsBasico.Application/ProyectoFinalCsBasico.Application.csproj" />
+  <Project Path="ProyectoFinalCsBasico.Domain/ProyectoFinalCsBasico.Domain.csproj" />
+  <Project Path="ProyectoFinalCsBasico.Infrastructure/ProyectoFinalCsBasico.Infrastructure.csproj" />
+  <Project Path="ProyectoFinalCsBasico/ProyectoFinalCsBasico.csproj" />
+</Solution>
