@@ -1,0 +1,13 @@
+@model ProyectoFinalCsBasico.Domain.Entities.Cliente
+@{ ViewData["Title"] = "Detalle de cliente"; }
+
+<h1 class="h2 mb-4">Detalle de cliente</h1>
+<div class="card shadow-sm"><div class="card-body p-4">
+    <dl class="row mb-4">
+        <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">@Model.Nombre</dd>
+        <dt class="col-sm-3">Cédula o RNC</dt><dd class="col-sm-9">@Model.Cedula</dd>
+        <dt class="col-sm-3">Teléfono</dt><dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Telefono) ? "Sin teléfono" : Model.Telefono)</dd>
+        <dt class="col-sm-3">Correo</dt><dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Correo) ? "Sin correo" : Model.Correo)</dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a><a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</div></div>
