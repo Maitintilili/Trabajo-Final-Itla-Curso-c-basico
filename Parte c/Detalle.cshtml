@@ -1,0 +1,106 @@
+@model PuntoVenta.Application.ViewModels.FacturaViewModel
+
+@{
+    ViewData["Title"] = $"Factura {Model.Numero}";
+}
+
+<style>
+    @@media print {
+        .no-print {
+            display: none !important;
+        }
+        body {
+            background: #fff !important;
+        }
+        .factura-box {
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+    }
+</style>
+
+<div class="container my-4">
+    <div class="mb-3 no-print d-flex gap-2">
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+            Imprimir Factura
+        </button>
+        <a asp-controller="Ventas" asp-action="Index" class="btn btn-secondary">
+            Volver al Listado de Ventas
+        </a>
+    </div>
+
+    <div class="card factura-box p-4">
+        <!-- Encabezado: Negocio y Factura -->
+        <div class="row border-bottom pb-3 mb-3">
+            <div class="col-md-6">
+                <h3 class="mb-1">@Model.NombreNegocio</h3>
+                <p class="mb-0"><strong>RNC:</strong> @Model.RncNegocio</p>
+                <p class="mb-0"><strong>Dirección:</strong> @Model.DireccionNegocio</p>
+                <p class="mb-0"><strong>Teléfono:</strong> @Model.TelefonoNegocio</p>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <h4 class="text-uppercase mb-1">Factura</h4>
+                <p class="mb-0"><strong>Número:</strong> @Model.Numero</p>
+                <p class="mb-0"><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy hh:mm tt")</p>
+            </div>
+        </div>
+
+        <!-- Datos del Cliente -->
+        <div class="row border-bottom pb-3 mb-3">
+            <div class="col-12">
+                <h5 class="mb-2">Datos del Cliente</h5>
+                <p class="mb-0"><strong>Nombre:</strong> @Model.ClienteNombre</p>
+                @if (!string.IsNullOrWhiteSpace(Model.ClienteDocumento))
+                {
+                    <p class="mb-0"><strong>Cédula / RNC:</strong> @Model.ClienteDocumento</p>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.ClienteTelefono))
+                {
+                    <p class="mb-0"><strong>Teléfono:</strong> @Model.ClienteTelefono</p>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.ClienteCorreo))
+                {
+                    <p class="mb-0"><strong>Correo:</strong> @Model.ClienteCorreo</p>
+                }
+            </div>
+        </div>
+
+        <!-- Tabla de Productos -->
+        <div class="table-responsive mb-3">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Producto</th>
+                        <th class="text-end" style="width: 120px;">Cantidad</th>
+                        <th class="text-end" style="width: 160px;">Precio Unit.</th>
+                        <th class="text-end" style="width: 160px;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Detalles)
+                    {
+                        <tr>
+                            <td>@item.ProductoNombre</td>
+                            <td class="text-end">@item.Cantidad</td>
+                            <td class="text-end">@item.PrecioUnitario.ToString("C2")</td>
+                            <td class="text-end">@item.Subtotal.ToString("C2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Total a Pagar -->
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <table class="table table-sm">
+                    <tr class="table-active">
+                        <th>Total a Pagar:</th>
+                        <th class="text-end fs-5">@Model.Total.ToString("C2")</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
