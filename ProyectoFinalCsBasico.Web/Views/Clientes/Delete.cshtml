@@ -1,0 +1,11 @@
+@model ProyectoFinalCsBasico.Domain.Entities.Cliente
+@{ ViewData["Title"] = "Eliminar cliente"; }
+
+<h1 class="h2 mb-4">Eliminar cliente</h1>
+<div class="alert alert-warning">No podrás eliminar el cliente si tiene ventas registradas.</div>
+<div class="card shadow-sm"><div class="card-body p-4">
+    <p>¿Seguro que deseas eliminar a <strong>@Model.Nombre</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Eliminar</button><a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div></div>

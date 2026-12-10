@@ -1,0 +1,11 @@
+@model ProyectoFinalCsBasico.Domain.Entities.Producto
+@{ ViewData["Title"] = "Eliminar producto"; }
+
+<h1 class="h2 mb-4">Eliminar producto</h1>
+<div class="alert alert-warning">No podrás eliminar este producto si aparece en una venta.</div>
+<div class="card shadow-sm"><div class="card-body p-4">
+    <p>¿Seguro que deseas eliminar <strong>@Model.Nombre</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Eliminar</button><a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div></div>
