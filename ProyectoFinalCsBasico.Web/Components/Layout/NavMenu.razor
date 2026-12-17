@@ -1,6 +1,6 @@
 ﻿<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">ProyectoFinalCsBasico</a>
+        <a class="navbar-brand" href="/">Punto de Venta</a>
     </div>
 </div>
 
@@ -10,20 +10,26 @@
     <nav class="nav flex-column">
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Inicio
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
+            <a class="nav-link" href="/catalogos/Categorias" data-enhance-nav="false">
+                <span class="bi bi-tags-fill" aria-hidden="true"></span> Categorías
+            </a>
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
+            <a class="nav-link" href="/catalogos/Clientes" data-enhance-nav="false">
+                <span class="bi bi-people-fill" aria-hidden="true"></span> Clientes
+            </a>
+        </div>
+
+        <div class="nav-item px-3">
+            <a class="nav-link" href="/catalogos/Productos" data-enhance-nav="false">
+                <span class="bi bi-box-seam-fill" aria-hidden="true"></span> Productos
+            </a>
         </div>
     </nav>
 </div>

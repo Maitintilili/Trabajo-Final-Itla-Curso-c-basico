@@ -1,0 +1,15 @@
+@model ProyectoFinalCsBasico.Domain.Entities.Categoria
+@{ ViewData["Title"] = "Eliminar categoría"; }
+
+<h1 class="h2 mb-4">Eliminar categoría</h1>
+<div class="alert alert-warning">Si esta categoría tiene productos asociados, el sistema no permitirá borrarla.</div>
+<div class="card shadow-sm"><div class="card-body p-4">
+    <dl class="row mb-4">
+        <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">@Model.Nombre</dd>
+        <dt class="col-sm-3">Descripción</dt><dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Descripcion) ? "Sin descripción" : Model.Descripcion)</dd>
+    </dl>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div></div>
