@@ -1,0 +1,15 @@
+# Archivos generados al compilar
+[Bb]in/
+[Oo]bj/
+.build-check/
+
+# Configuración local del IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Configuración privada local
+.env
+appsettings.Local.json
+tmp/
