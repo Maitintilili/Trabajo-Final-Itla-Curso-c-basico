@@ -1,0 +1,47 @@
+@model ProyectoFinalCsBasico.Application.DTOs.Ventas.ReporteVentas
+@{
+    ViewData["Title"] = "Inicio";
+    var accesos = new[] {
+        ("Productos", "Inventario y precios", "productos", "/catalogos/Productos"),
+        ("Categorías", "Organiza tus productos", "categorias", "/catalogos/Categorias"),
+        ("Clientes", "Directorio de clientes", "clientes", "/catalogos/Clientes"),
+        ("Reportes", "Ventas e inventario", "reportes", "/Ventas/Reportes")
+    };
+}
+<section class="portada">
+    <div>
+        <div class="etiqueta"><span class="bandera"></span> Punto de venta</div>
+        <h1>Colmado Los Bah</h1>
+        <p>Todo para tu colmado, en un solo lugar.</p>
+        <div class="acciones">
+            <a class="btn btn-primary" asp-controller="Ventas" asp-action="Create"><svg><use href="/marca/iconos.svg#carrito" /></svg>Nueva venta</a>
+            <a class="btn historial" asp-controller="Ventas" asp-action="Index">Ver ventas<svg><use href="/marca/iconos.svg#flecha" /></svg></a>
+        </div>
+    </div>
+</section>
+<section class="bloque">
+    <h2>Accesos rápidos</h2>
+    <div class="accesos">
+    @foreach (var (titulo, descripcion, icono, enlace) in accesos)
+    {
+        <a href="@enlace" class="atajo @icono">
+            <span class="simbolo"><svg><use href="/marca/iconos.svg#@icono" /></svg></span>
+            <span><strong>@titulo</strong><small>@descripcion</small></span>
+            <svg class="flecha"><use href="/marca/iconos.svg#flecha" /></svg>
+        </a>
+    }
+    </div>
+</section>
+<section class="bloque">
+    <h2>Resumen de hoy</h2>
+    <div class="resumen">
+        <a href="/Ventas/Reportes?desde=@DateTime.Today.ToString("yyyy-MM-dd")&hasta=@DateTime.Today.ToString("yyyy-MM-dd")">
+            <svg><use href="/marca/iconos.svg#dinero" /></svg>
+            <span>Total vendido<strong>RD$ @Model.Ventas.Sum(v => v.Total).ToString("N2")</strong></span>
+        </a>
+        <a href="/Ventas"><svg><use href="/marca/iconos.svg#ventas" /></svg>
+            <span>Ventas confirmadas<strong>@Model.Ventas.Count</strong></span></a>
+        <a href="/Ventas/Reportes"><svg><use href="/marca/iconos.svg#alerta" /></svg>
+            <span>Productos con poco stock<strong>@Model.PocoStock.Count</strong></span></a>
+    </div>
+</section>

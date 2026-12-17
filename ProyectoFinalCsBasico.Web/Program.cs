@@ -42,7 +42,7 @@ app.MapControllerRoute(
     pattern: "catalogos/{controller:regex(^(Categorias|Clientes|Productos)$)=Categorias}/{action=Index}/{id?}");
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller}/{action=Index}/{id?}");
+    pattern: "{controller=Inicio}/{action=Index}/{id?}");
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

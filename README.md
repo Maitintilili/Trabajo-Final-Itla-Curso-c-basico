@@ -1,4 +1,4 @@
-# Punto de venta · Colmado El Progreso
+# Punto de venta · Colmado Los Bah
 
 Aplicación académica para gestionar categorías, productos, clientes, ventas y facturas. Usa ASP.NET Core MVC, Razor, EF Core 10 y SQL Server.
 
@@ -45,3 +45,4 @@ Abre [http://localhost:5239](http://localhost:5239). Usa Ctrl+C para detener el 
 - **Application** contiene servicios, reglas de negocio y modelos de vista.
 - **Infrastructure** implementa los repositorios, la transacción de venta, el contexto de EF Core, las migraciones y `AddInfrastructure()`.
 - **Web** contiene los controladores, las vistas y el registro de dependencias en `Program.cs`.
+

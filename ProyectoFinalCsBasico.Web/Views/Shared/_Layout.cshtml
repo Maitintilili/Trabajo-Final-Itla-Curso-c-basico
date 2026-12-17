@@ -1,30 +1,40 @@
+@{
+    var actual = ViewContext.RouteData.Values["controller"]?.ToString();
+    if (actual == "Facturas") actual = "Ventas";
+    if (ViewContext.RouteData.Values["action"]?.ToString() == "Reportes") actual = "Reportes";
+    var menu = new[] { ("Inicio", "Inicio", "inicio"), ("Ventas", "Ventas", "ventas"),
+        ("Productos", "Productos", "productos"), ("Categorias", "Categorías", "categorias"),
+        ("Clientes", "Clientes", "clientes"), ("Reportes", "Reportes", "reportes") };
+}
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-DO">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Punto de Venta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Colmado Los Bah</title>
+    <link rel="icon" href="~/marca/tienda.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/app.css" />
+    <link rel="stylesheet" href="~/marca/estilo.css" asp-append-version="true" />
 </head>
 <body>
-    <header class="d-print-none">
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" asp-controller="Categorias" asp-action="Index">Punto de Venta</a>
-                <div class="navbar-nav">
-                    <a class="nav-link" asp-controller="Categorias" asp-action="Index">Categorías</a>
-                    <a class="nav-link" asp-controller="Clientes" asp-action="Index">Clientes</a>
-                    <a class="nav-link" asp-controller="Productos" asp-action="Index">Productos</a>
-                    <a class="nav-link" asp-controller="Ventas" asp-action="Index">Ventas</a>
-                    <a class="nav-link" asp-controller="Ventas" asp-action="Reportes">Reportes</a>
-                </div>
-            </div>
-        </nav>
+    <header class="barra d-print-none">
+        <div class="marco">
+            <a href="/" class="marca"><img src="~/marca/tienda.svg" width="49" alt="" />
+                <span><small>COLMADO</small>Los Bah</span></a>
+            <nav aria-label="Principal">
+            @foreach (var (pagina, texto, icono) in menu)
+            {
+                <a asp-controller="@(pagina == "Reportes" ? "Ventas" : pagina)"
+                   asp-action="@(pagina == "Reportes" ? "Reportes" : "Index")"
+                   aria-current="@(actual == pagina ? "page" : null)">
+                    <svg aria-hidden="true"><use href="/marca/iconos.svg#@icono" /></svg>@texto
+                </a>
+            }
+            </nav>
+            <span class="fecha"><svg aria-hidden="true"><use href="/marca/iconos.svg#fecha" /></svg>@DateTime.Today.ToString("dd MMM yyyy")</span>
+        </div>
     </header>
-    <main class="container py-4">
-        @RenderBody()
-    </main>
+    <main class="marco">@RenderBody()</main>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/validacion.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

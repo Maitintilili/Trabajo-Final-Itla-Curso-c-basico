@@ -17,7 +17,7 @@ public class FacturaViewModel
     public DateTime Fecha { get; set; }
 
     // Datos del negocio (puedes ajustarlos al negocio que eligieron)
-    public string NombreNegocio { get; set; } = "Colmado El Progreso";
+    public string NombreNegocio { get; set; } = "Colmado Los Bah";
     public string RncNegocio { get; set; } = "101-00000-1";
     public string DireccionNegocio { get; set; } = "Calle Principal #123, Santo Domingo";
     public string TelefonoNegocio { get; set; } = "(809) 555-0199";
