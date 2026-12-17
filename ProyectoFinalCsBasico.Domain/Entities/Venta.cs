@@ -6,7 +6,11 @@ namespace ProyectoFinalCsBasico.Domain.Entities
 
         public DateTime Fecha { get; set; }
 
+        public bool Anulada { get; set; }
+
         public int ClienteId { get; set; }
+
+        public Cliente Cliente { get; set; } = null!;
 
         public decimal Total { get; set; }
 

@@ -5,6 +5,8 @@ namespace ProyectoFinalCsBasico.Application.Contracts.Services
 {
     public interface IVentaService
     {
+        Task<bool> AnularAsync(int id);
+        Task<ReporteVentas> ReporteAsync(DateTime? desde, DateTime? hasta);
         Task<List<VentaListadoViewModel>> ObtenerListadoVentasAsync();
         Task<VentaDetalleViewModel?> ObtenerDetalleVentaAsync(int id);
         Task<List<Cliente>> ObtenerClientesParaSelectAsync();
@@ -12,4 +14,3 @@ namespace ProyectoFinalCsBasico.Application.Contracts.Services
         Task<(bool Exito, string Mensaje, int? VentaId)> RegistrarVentaAsync(CrearVentaViewModel model);
     }
 }
-

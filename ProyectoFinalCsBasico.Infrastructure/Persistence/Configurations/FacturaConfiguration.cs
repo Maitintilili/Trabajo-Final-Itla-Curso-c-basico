@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PuntoVenta.Domain.Entities;
+using ProyectoFinalCsBasico.Domain.Entities;
 
-namespace PuntoVenta.Infrastructure.Configurations;
+namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Configurations;
 
 public class FacturaConfiguration : IEntityTypeConfiguration<Factura>
 {
@@ -13,8 +13,7 @@ public class FacturaConfiguration : IEntityTypeConfiguration<Factura>
         builder.HasKey(f => f.Id);
 
         builder.Property(f => f.Numero)
-            .IsRequired()
-            .HasMaxLength(20);
+            .IsRequired();
 
         // Asegura que el número de factura sea único en la base de datos
         builder.HasIndex(f => f.Numero)
@@ -31,6 +30,6 @@ public class FacturaConfiguration : IEntityTypeConfiguration<Factura>
         builder.HasOne(f => f.Venta)
             .WithOne(v => v.Factura)
             .HasForeignKey<Factura>(f => f.VentaId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

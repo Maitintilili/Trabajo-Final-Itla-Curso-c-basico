@@ -19,6 +19,21 @@ namespace ProyectoFinalCsBasico.Web.Controllers
             return View(ventas);
         }
 
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> Anular(int id)
+        {
+            TempData["Mensaje"] = await _ventaService.AnularAsync(id)
+                ? "Venta anulada. Se devolvieron las unidades al inventario."
+                : "La venta no existe o ya estaba anulada.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Reportes(DateTime? desde, DateTime? hasta)
+        {
+            if (desde > hasta) ModelState.AddModelError("", "La fecha inicial debe ser anterior o igual a la final.");
+            return View(await _ventaService.ReporteAsync(desde, hasta));
+        }
+
         public async Task<IActionResult> Details(int id)
         {
             var venta = await _ventaService.ObtenerDetalleVentaAsync(id);
@@ -36,6 +51,11 @@ namespace ProyectoFinalCsBasico.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CrearVentaViewModel model)
         {
+            if (!ModelState.IsValid)
+            {
+                await CargarListasAsync();
+                return View(model);
+            }
             var resultado = await _ventaService.RegistrarVentaAsync(model);
             if (resultado.Exito)
             {
@@ -55,4 +75,3 @@ namespace ProyectoFinalCsBasico.Web.Controllers
         }
     }
 }
-

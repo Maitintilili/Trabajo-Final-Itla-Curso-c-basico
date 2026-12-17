@@ -24,7 +24,7 @@ public class CategoriaRepository : ICategoriaRepository
 
     public Task<Categoria?> ObtenerPorIdAsync(int id)
     {
-        return _context.Categorias
+        return _context.Categorias.AsNoTracking()
             .FirstOrDefaultAsync(categoria => categoria.Id == id);
     }
 

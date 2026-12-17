@@ -16,11 +16,11 @@ namespace ProyectoFinalCsBasico.Domain.Entities
 
         [Phone(ErrorMessage = "Ingrese un teléfono válido.")]
         [StringLength(20, ErrorMessage = "El teléfono no puede exceder 20 caracteres.")]
-        public string Telefono { get; set; } = string.Empty;
+        public string? Telefono { get; set; } = string.Empty;
 
         [EmailAddress(ErrorMessage = "Ingrese un correo electrónico válido.")]
         [StringLength(120, ErrorMessage = "El correo no puede exceder 120 caracteres.")]
-        public string Correo { get; set; } = string.Empty;
+        public string? Correo { get; set; } = string.Empty;
 
         public List<Venta> Ventas { get; set; } = new List<Venta>();
     }

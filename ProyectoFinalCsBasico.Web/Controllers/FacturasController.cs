@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using PuntoVenta.Application.Interfaces;
+using ProyectoFinalCsBasico.Application.Contracts.Services;
 
-namespace PuntoVenta.Web.Controllers;
+namespace ProyectoFinalCsBasico.Web.Controllers;
 
 public class FacturasController : Controller
 {

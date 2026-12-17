@@ -1,10 +1,15 @@
-﻿@page "/"
+@page "/"
 
 <PageTitle>Inicio - Punto de Venta</PageTitle>
 
 <div class="container-fluid py-3">
     <h1 class="mb-2">Sistema de Punto de Venta</h1>
-    <p class="lead text-secondary mb-4">Administra los catálogos del negocio.</p>
+    <p class="lead text-secondary mb-4">Registra ventas y administra los catálogos del negocio.</p>
+    <div class="mb-4">
+        <a class="btn btn-success" href="/Ventas/Create" data-enhance-nav="false">Nueva venta</a>
+        <a class="btn btn-outline-primary" href="/Ventas" data-enhance-nav="false">Ventas y facturas</a>
+        <a class="btn btn-outline-primary" href="/Ventas/Reportes" data-enhance-nav="false">Reportes</a>
+    </div>
 
     <div class="row g-3">
         <div class="col-md-4">

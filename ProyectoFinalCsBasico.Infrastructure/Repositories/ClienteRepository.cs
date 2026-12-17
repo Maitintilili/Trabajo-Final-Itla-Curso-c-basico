@@ -16,7 +16,7 @@ public class ClienteRepository : IClienteRepository
         .OrderBy(cliente => cliente.Nombre)
         .ToListAsync();
 
-    public Task<Cliente?> ObtenerPorIdAsync(int id) => _context.Clientes
+    public Task<Cliente?> ObtenerPorIdAsync(int id) => _context.Clientes.AsNoTracking()
         .FirstOrDefaultAsync(cliente => cliente.Id == id);
 
     public async Task AgregarAsync(Cliente cliente)

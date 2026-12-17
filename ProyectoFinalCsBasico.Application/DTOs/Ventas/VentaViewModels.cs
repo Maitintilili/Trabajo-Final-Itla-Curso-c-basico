@@ -26,6 +26,7 @@ namespace ProyectoFinalCsBasico.Application.DTOs.Ventas
         public DateTime Fecha { get; set; }
         public string ClienteNombre { get; set; } = string.Empty;
         public decimal Total { get; set; }
+        public bool Anulada { get; set; }
         public string NumeroFactura { get; set; } = string.Empty;
     }
 
@@ -36,8 +37,8 @@ namespace ProyectoFinalCsBasico.Application.DTOs.Ventas
         public string ClienteNombre { get; set; } = string.Empty;
         public string ClienteCedula { get; set; } = string.Empty;
         public decimal Total { get; set; }
+        public bool Anulada { get; set; }
         public string NumeroFactura { get; set; } = string.Empty;
         public List<DetalleVentaItemViewModel> Detalles { get; set; } = new();
     }
 }
-

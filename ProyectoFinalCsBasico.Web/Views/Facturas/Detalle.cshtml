@@ -1,4 +1,4 @@
-@model PuntoVenta.Application.ViewModels.FacturaViewModel
+@model ProyectoFinalCsBasico.Application.DTOs.Facturas.FacturaViewModel
 
 @{
     ViewData["Title"] = $"Factura {Model.Numero}";
@@ -41,6 +41,7 @@
             </div>
             <div class="col-md-6 text-md-end mt-3 mt-md-0">
                 <h4 class="text-uppercase mb-1">Factura</h4>
+                @if (Model.Anulada) { <strong class="text-danger">ANULADA</strong> }
                 <p class="mb-0"><strong>Número:</strong> @Model.Numero</p>
                 <p class="mb-0"><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy hh:mm tt")</p>
             </div>
@@ -83,8 +84,8 @@
                         <tr>
                             <td>@item.ProductoNombre</td>
                             <td class="text-end">@item.Cantidad</td>
-                            <td class="text-end">@item.PrecioUnitario.ToString("C2")</td>
-                            <td class="text-end">@item.Subtotal.ToString("C2")</td>
+                            <td class="text-end">RD$ @item.PrecioUnitario.ToString("N2")</td>
+                            <td class="text-end">RD$ @item.Subtotal.ToString("N2")</td>
                         </tr>
                     }
                 </tbody>
@@ -96,8 +97,8 @@
             <div class="col-md-4">
                 <table class="table table-sm">
                     <tr class="table-active">
-                        <th>Total a Pagar:</th>
-                        <th class="text-end fs-5">@Model.Total.ToString("C2")</th>
+                        <th>@(Model.Anulada ? "Total anulado" : "Total a pagar")</th>
+                        <th class="text-end fs-5">RD$ @Model.Total.ToString("N2")</th>
                     </tr>
                 </table>
             </div>

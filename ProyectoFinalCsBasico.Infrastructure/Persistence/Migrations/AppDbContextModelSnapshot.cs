@@ -31,7 +31,6 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Descripcion")
-                        .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
@@ -43,6 +42,20 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categorias");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = -1,
+                            Descripcion = "Productos básicos",
+                            Nombre = "Alimentos"
+                        },
+                        new
+                        {
+                            Id = -2,
+                            Descripcion = "Bebidas sin alcohol",
+                            Nombre = "Bebidas"
+                        });
                 });
 
             modelBuilder.Entity("ProyectoFinalCsBasico.Domain.Entities.Cliente", b =>
@@ -59,7 +72,6 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("Correo")
-                        .IsRequired()
                         .HasMaxLength(120)
                         .HasColumnType("nvarchar(120)");
 
@@ -69,13 +81,20 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(120)");
 
                     b.Property<string>("Telefono")
-                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Clientes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = -1,
+                            Cedula = "000-0000000-0",
+                            Nombre = "Consumidor final"
+                        });
                 });
 
             modelBuilder.Entity("ProyectoFinalCsBasico.Domain.Entities.DetalleVenta", b =>
@@ -114,11 +133,11 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ProyectoFinalCsBasico.Domain.Entities.Factura", b =>
                 {
-                    b.Property<int>("id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
@@ -127,18 +146,20 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Total")
-                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("VentaId")
                         .HasColumnType("int");
 
-                    b.HasKey("id");
+                    b.HasKey("Id");
+
+                    b.HasIndex("Numero")
+                        .IsUnique();
 
                     b.HasIndex("VentaId")
                         .IsUnique();
 
-                    b.ToTable("Facturas");
+                    b.ToTable("Facturas", (string)null);
                 });
 
             modelBuilder.Entity("ProyectoFinalCsBasico.Domain.Entities.Producto", b =>
@@ -169,6 +190,32 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
                     b.HasIndex("CategoriaId");
 
                     b.ToTable("Productos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = -1,
+                            CategoriaId = -1,
+                            Nombre = "Arroz (libra)",
+                            Precio = 35.50m,
+                            Stock = 50
+                        },
+                        new
+                        {
+                            Id = -2,
+                            CategoriaId = -2,
+                            Nombre = "Agua (500 ml)",
+                            Precio = 25m,
+                            Stock = 20
+                        },
+                        new
+                        {
+                            Id = -3,
+                            CategoriaId = -1,
+                            Nombre = "Café (paquete)",
+                            Precio = 150m,
+                            Stock = 4
+                        });
                 });
 
             modelBuilder.Entity("ProyectoFinalCsBasico.Domain.Entities.Venta", b =>
@@ -178,6 +225,9 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Anulada")
+                        .HasColumnType("bit");
 
                     b.Property<int>("ClienteId")
                         .HasColumnType("int");
@@ -239,11 +289,13 @@ namespace ProyectoFinalCsBasico.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ProyectoFinalCsBasico.Domain.Entities.Venta", b =>
                 {
-                    b.HasOne("ProyectoFinalCsBasico.Domain.Entities.Cliente", null)
+                    b.HasOne("ProyectoFinalCsBasico.Domain.Entities.Cliente", "Cliente")
                         .WithMany("Ventas")
                         .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Cliente");
                 });
 
             modelBuilder.Entity("ProyectoFinalCsBasico.Domain.Entities.Categoria", b =>

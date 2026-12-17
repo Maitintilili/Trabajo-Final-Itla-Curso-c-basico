@@ -1,4 +1,4 @@
-namespace PuntoVenta.Application.ViewModels;
+namespace ProyectoFinalCsBasico.Application.DTOs.Facturas;
 
 public class FacturaDetalleViewModel
 {
@@ -10,6 +10,7 @@ public class FacturaDetalleViewModel
 
 public class FacturaViewModel
 {
+    public bool Anulada { get; set; }
     public int FacturaId { get; set; }
     public int VentaId { get; set; }
     public string Numero { get; set; } = string.Empty;

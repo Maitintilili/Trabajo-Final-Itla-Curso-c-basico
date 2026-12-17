@@ -24,7 +24,7 @@ public class ProductoRepository : IProductoRepository
         return consulta.OrderBy(producto => producto.Nombre).ToListAsync();
     }
 
-    public Task<Producto?> ObtenerPorIdAsync(int id) => _context.Productos
+    public Task<Producto?> ObtenerPorIdAsync(int id) => _context.Productos.AsNoTracking()
         .Include(producto => producto.Categoria)
         .FirstOrDefaultAsync(producto => producto.Id == id);
 

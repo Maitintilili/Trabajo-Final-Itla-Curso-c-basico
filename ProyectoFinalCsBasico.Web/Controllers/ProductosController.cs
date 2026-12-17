@@ -35,6 +35,8 @@ public class ProductosController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Nombre,Precio,Stock,CategoriaId")] Producto producto)
     {
+        if (!(await _productoService.ObtenerCategoriasAsync()).Any(c => c.Id == producto.CategoriaId))
+            ModelState.AddModelError(nameof(Producto.CategoriaId), "Seleccione una categoría válida.");
         if (!ModelState.IsValid)
         {
             await CargarCategoriasAsync(producto.CategoriaId);
@@ -60,6 +62,8 @@ public class ProductosController : Controller
     public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Precio,Stock,CategoriaId")] Producto producto)
     {
         if (id != producto.Id) return BadRequest();
+        if (!(await _productoService.ObtenerCategoriasAsync()).Any(c => c.Id == producto.CategoriaId))
+            ModelState.AddModelError(nameof(Producto.CategoriaId), "Seleccione una categoría válida.");
         if (!ModelState.IsValid)
         {
             await CargarCategoriasAsync(producto.CategoriaId);

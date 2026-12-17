@@ -1,9 +1,9 @@
-using PuntoVenta.Application.Interfaces;
-using PuntoVenta.Application.ViewModels;
-using PuntoVenta.Domain.Entities;
-using PuntoVenta.Domain.Interfaces;
+using ProyectoFinalCsBasico.Application.Contracts.Services;
+using ProyectoFinalCsBasico.Application.DTOs.Facturas;
+using ProyectoFinalCsBasico.Domain.Entities;
+using ProyectoFinalCsBasico.Domain.Repositories;
 
-namespace PuntoVenta.Application.Services;
+namespace ProyectoFinalCsBasico.Application.Services;
 
 public class FacturaService : IFacturaService
 {
@@ -12,23 +12,6 @@ public class FacturaService : IFacturaService
     public FacturaService(IFacturaRepository facturaRepository)
     {
         _facturaRepository = facturaRepository;
-    }
-
-    public async Task<Factura> GenerarFacturaParaVentaAsync(Venta venta)
-    {
-        string nuevoNumero = await GenerarSiguienteNumeroAsync();
-
-        var factura = new Factura
-        {
-            Numero = nuevoNumero,
-            Fecha = DateTime.Now,
-            VentaId = venta.Id,
-            Venta = venta,
-            Total = venta.Total
-        };
-
-        await _facturaRepository.AgregarAsync(factura);
-        return factura;
     }
 
     public async Task<FacturaViewModel?> ObtenerFacturaPorIdAsync(int facturaId)
@@ -43,25 +26,6 @@ public class FacturaService : IFacturaService
         return MapearAViewModel(factura);
     }
 
-    private async Task<string> GenerarSiguienteNumeroAsync()
-    {
-        // Ejemplo: si el último es "FAC-000005", el siguiente será "FAC-000006"
-        var ultimoNumero = await _facturaRepository.ObtenerUltimoNumeroAsync();
-
-        int siguienteSecuencia = 1;
-
-        if (!string.IsNullOrWhiteSpace(ultimoNumero) && ultimoNumero.StartsWith("FAC-"))
-        {
-            var parteNumerica = ultimoNumero.Replace("FAC-", "");
-            if (int.TryParse(parteNumerica, out int numeroActual))
-            {
-                siguienteSecuencia = numeroActual + 1;
-            }
-        }
-
-        return $"FAC-{siguienteSecuencia:D6}";
-    }
-
     private static FacturaViewModel? MapearAViewModel(Factura? factura)
     {
         if (factura == null || factura.Venta == null)
@@ -71,16 +35,17 @@ public class FacturaService : IFacturaService
 
         return new FacturaViewModel
         {
+            Anulada = venta.Anulada,
             FacturaId = factura.Id,
             VentaId = venta.Id,
-            Numero = factura.Numero,
+            Numero = $"FAC-{factura.Numero:D6}",
             Fecha = factura.Fecha,
             ClienteNombre = venta.Cliente?.Nombre ?? "Cliente General",
-            ClienteDocumento = venta.Cliente?.CedulaRnc ?? "",
+            ClienteDocumento = venta.Cliente?.Cedula ?? "",
             ClienteTelefono = venta.Cliente?.Telefono,
             ClienteCorreo = venta.Cliente?.Correo,
             Total = factura.Total,
-            Detalles = venta.Detalles.Select(d => new FacturaDetalleViewModel
+            Detalles = venta.DetalleVentas.Select(d => new FacturaDetalleViewModel
             {
                 ProductoNombre = d.Producto?.Nombre ?? $"Producto #{d.ProductoId}",
                 Cantidad = d.Cantidad,

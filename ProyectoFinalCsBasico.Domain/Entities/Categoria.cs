@@ -11,7 +11,7 @@ namespace ProyectoFinalCsBasico.Domain.Entities{
             public string Nombre { get; set; } = string.Empty;
 
             [StringLength(250, ErrorMessage = "La descripcion no puede exceder 250 caracteres.")]
-            public string Descripcion { get; set; } = string.Empty;
+            public string? Descripcion { get; set; } = string.Empty;
 
             public List<Producto> Producto { get; set; } = new List<Producto>();
         }

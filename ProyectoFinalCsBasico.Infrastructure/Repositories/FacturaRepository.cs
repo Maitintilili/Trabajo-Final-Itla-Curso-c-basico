@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using PuntoVenta.Domain.Entities;
-using PuntoVenta.Domain.Interfaces;
-using PuntoVenta.Infrastructure.Data;
+using ProyectoFinalCsBasico.Domain.Entities;
+using ProyectoFinalCsBasico.Domain.Repositories;
+using ProyectoFinalCsBasico.Infrastructure.Persistence;
 
-namespace PuntoVenta.Infrastructure.Repositories;
+namespace ProyectoFinalCsBasico.Infrastructure.Repositories;
 
 public class FacturaRepository : IFacturaRepository
 {
@@ -21,7 +21,7 @@ public class FacturaRepository : IFacturaRepository
             .Include(f => f.Venta!)
                 .ThenInclude(v => v.Cliente)
             .Include(f => f.Venta!)
-                .ThenInclude(v => v.Detalles)
+                .ThenInclude(v => v.DetalleVentas)
                     .ThenInclude(d => d.Producto)
             .FirstOrDefaultAsync(f => f.Id == id);
     }
@@ -33,21 +33,9 @@ public class FacturaRepository : IFacturaRepository
             .Include(f => f.Venta!)
                 .ThenInclude(v => v.Cliente)
             .Include(f => f.Venta!)
-                .ThenInclude(v => v.Detalles)
+                .ThenInclude(v => v.DetalleVentas)
                     .ThenInclude(d => d.Producto)
             .FirstOrDefaultAsync(f => f.VentaId == ventaId);
     }
 
-    public async Task<string?> ObtenerUltimoNumeroAsync()
-    {
-        return await _context.Facturas
-            .OrderByDescending(f => f.Id)
-            .Select(f => f.Numero)
-            .FirstOrDefaultAsync();
-    }
-
-    public async Task AgregarAsync(Factura factura)
-    {
-        await _context.Facturas.AddAsync(factura);
-    }
 }

@@ -2,7 +2,7 @@ namespace ProyectoFinalCsBasico.Domain.Entities
 {
     public class Factura
     {
-        public int id { get; set; }
+        public int Id { get; set; }
 
         public int Numero { get; set; }
 

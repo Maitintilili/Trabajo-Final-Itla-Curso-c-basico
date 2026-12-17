@@ -6,11 +6,13 @@
 <div class="d-flex justify-content-between align-items-center">
     <h2>Detalle de Venta #@Model.Id</h2>
     <div>
-        <a asp-controller="Facturas" asp-action="Imprimir" asp-route-ventaId="@Model.Id" class="btn btn-dark">Ver / Imprimir Factura (@Model.NumeroFactura)</a>
+        <a asp-controller="Facturas" asp-action="PorVenta" asp-route-ventaId="@Model.Id" class="btn btn-dark">Ver / Imprimir Factura (@Model.NumeroFactura)</a>
         <a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>
     </div>
 </div>
 <hr />
+@if (TempData["Success"] is string mensaje) { <p class="alert alert-success">@mensaje</p> }
+@if (Model.Anulada) { <p class="alert alert-warning">Venta anulada</p> }
 
 <div class="row mb-4">
     <div class="col-md-6">
@@ -50,4 +52,10 @@
         </tr>
     </tfoot>
 </table>
-
+@if (!Model.Anulada)
+{
+    <form method="post" asp-action="Anular" asp-route-id="@Model.Id"
+          onsubmit="return confirm('¿Anular la venta y devolver las unidades al inventario?')">
+        <button class="btn btn-outline-danger">Anular venta</button>
+    </form>
+}

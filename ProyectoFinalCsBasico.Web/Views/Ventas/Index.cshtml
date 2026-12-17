@@ -1,1 +1,9 @@
-
+@model List<ProyectoFinalCsBasico.Application.DTOs.Ventas.VentaListadoViewModel>
+@{ ViewData["Title"] = "Ventas"; }
+<div class="d-flex justify-content-between mb-4">
+    <h1>Ventas</h1>
+    <div><a asp-action="Reportes" class="btn btn-outline-primary">Reportes</a>
+    <a asp-action="Create" class="btn btn-primary">Nueva venta</a></div>
+</div>
+@if (TempData["Mensaje"] is string mensaje) { <p class="alert alert-info">@mensaje</p> }
+<partial name="_Listado" model="Model" />
